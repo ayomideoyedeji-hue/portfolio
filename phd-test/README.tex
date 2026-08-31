@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{url}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\title{\texttt{gbm\_filter}\\[0.3em]
+       \large Selecting TCGA--GBM patients by clinical feature completeness}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+
+\verb|gbm_filter| reads a list of clinical feature names and writes out every
+patient satisfying both conditions of the task sheet:
+
+\begin{enumerate}
+\item the patient appears in the RNA-seq expression matrix,\\
+      \verb|GBM_RNAseqdata_HTSEQ_FKPM.harmonized.txt|; and
+\item the patient has a value for \emph{every} feature named in the input file,
+      the features being looked up across the three clinical tables:
+      \verb|clinical_patient_GBM.txt|,
+      \verb|clinical_followup_GBM.txt| and \verb|clinical_drug_GBM.txt|.
+\end{enumerate}
+
+For each selected patient the program also reports the value of every requested
+feature. All output is plain ASCII.
+
+The program is standard C++17 and uses nothing beyond the C++ standard library.
+It is not a script, needs no interpreter or runtime, and contains no
+platform-specific code, so it builds and runs on any POSIX system (Linux,
+macOS, BSD).
+
+\section{Requirements}
+
+A C++17 compiler and \verb|make|. There are no third-party libraries to install.
+
+\begin{itemize}
+\item Developed and tested with \textbf{g++ 13.3.0}
+      (Ubuntu 13.3.0-6ubuntu2, x86-64 Linux), GNU Make 4.3.
+\item Any \textbf{g++ $\geq$ 7} or \textbf{clang++ $\geq$ 5} will do; those are
+      the first releases with complete C++17 support.
+\item The Makefile uses no GNU Make extensions.
+\end{itemize}
+
+Check your compiler with \verb|g++ --version|.
+
+\section{Compiling}
+
+From the directory containing this file:
+
+\begin{verbatim}
+  make
+\end{verbatim}
+
+This produces the executable \verb|./gbm_filter|. Without \verb|make|:
+
+\begin{verbatim}
+  g++ -std=c++17 -O2 -Wall -Wextra -pedantic -o gbm_filter src/main.cpp
+\end{verbatim}
+
+To use another compiler, override \verb|CXX|, for example
+\verb|make CXX=clang++|. The build is warning-free under
+\verb|-Wall -Wextra -pedantic|.
+
+\section{Running the program}
+
+\begin{verbatim}
+  ./gbm_filter --input FEATURES --output RESULT --data-dir DIR
+\end{verbatim}
+
+\verb|FEATURES| is the file listing the wanted feature names, \verb|RESULT| the
+file to write, and \verb|DIR| the directory holding the four data files. Using
+the sample input supplied in \verb|examples/features.txt|:
+
+\begin{verbatim}
+  ./gbm_filter --input examples/features.txt \
+               --output result.txt \
+               --data-dir /path/to/data
+\end{verbatim}
+
+The results are then in \verb|result.txt|. Omitting \verb|--output| sends them
+to standard output instead, so the program composes with a pipeline:
+
+\begin{verbatim}
+  ./gbm_filter -i examples/features.txt -d data/ | less
+\end{verbatim}
+
+\subsection{Only the first line of the expression matrix is needed}
+
+The expression matrix is by far the largest file (of the order of 100\,MB), yet
+the only thing the program takes from it is the list of sample barcodes on its
+header line; the tens of thousands of gene rows are never read. If moving that
+file around is inconvenient, extract its first line
+
+\begin{verbatim}
+  head -n 1 GBM_RNAseqdata_HTSEQ_FKPM.harmonized.txt > rnaseq_header.txt
+\end{verbatim}
+
+and point the program at the few-kilobyte result:
+
+\begin{verbatim}
+  ./gbm_filter -i examples/features.txt -d data/ --rnaseq rnaseq_header.txt
+\end{verbatim}
+
+The answer is identical.
+
+\subsection{Options}
+
+\begin{tabular}{@{}ll@{}}
+\hline
+Option & Meaning \\
+\hline
+\verb|-i, --input FILE|     & feature list, one name per line (required) \\
+\verb|-o, --output FILE|    & write results here (default: standard output) \\
+\verb|-d, --data-dir DIR|   & directory holding the four data files (default \verb|.|) \\
+\verb|-f, --format FORMAT|  & \verb|matrix| (default), \verb|aligned|, \verb|long| or \verb|list| \\
+\verb|--multi-sep STR|      & separator between multiple values in a cell (default \verb|"; "|) \\
+\verb|--rnaseq FILE|        & override the expression matrix path \\
+\verb|--patient FILE|       & override \verb|clinical_patient_GBM.txt| \\
+\verb|--followup FILE|      & override \verb|clinical_followup_GBM.txt| \\
+\verb|--drug FILE|          & override \verb|clinical_drug_GBM.txt| \\
+\verb|--bracketed-as-value| & treat \verb|[Not Available]| and friends as real values \\
+\verb|-q, --quiet|          & suppress the summary printed on standard error \\
+\verb|-h, --help|           & usage \\
+\verb|-V, --version|        & version \\
+\hline
+\end{tabular}
+
+The four path overrides exist so the program still works when the files have
+been renamed or live in different directories; otherwise \verb|--data-dir|
+suffices. Exit status is \texttt{0} on success, \texttt{1} on a data or I/O
+error and \texttt{2} on a command-line error.
+
+\section{The input file}
+
+One feature name per line. Surrounding double or single quotes are optional,
+surrounding whitespace is ignored, blank lines and lines beginning with
+\verb|#| are skipped, duplicates are dropped and the given order is preserved.
+There is no limit on the number of features, and both Unix and Windows line
+endings are accepted. \verb|examples/features.txt| holds the nine-item list from
+the task sheet:
+
+\begin{verbatim}
+  "primary_therapy_outcome_success"
+  "person_neoplasm_cancer_status"
+  "age_at_initial_pathologic_diagnosis"
+  "tumor_tissue_site"
+  "drug_name"
+  "therapy_types"
+  "route_of_administrations"
+  "new_tumor_events"
+  "radiation_therapy"
+\end{verbatim}
+
+A name is matched against the clinical column names exactly; failing that, a
+case-insensitive match is tried and a warning names the column used. If a
+feature matches no column in any clinical file, a warning says so explicitly,
+since in that case no patient can satisfy the request and the result is
+necessarily empty.
+
+\section{The output}
+
+\subsection{\texttt{matrix} (default)}
+
+A tab-separated table laid out as in the task sheet: one column per selected
+patient, one row per requested feature, preceded by two identifier rows. Shown
+here with tabs rendered as spaces:
+
+{\small
+\begin{verbatim}
+  patient_barcode                      TCGA-19-5950         TCGA-28-5208
+  patient_id                           5950                 5208
+  primary_therapy_outcome_success      Progressive Disease  Progressive Disease
+  person_neoplasm_cancer_status        WITH TUMOR           WITH TUMOR
+  age_at_initial_pathologic_diagnosis  52                   52
+  tumor_tissue_site                    Brain                Brain
+  drug_name                            Temodar; GDC-0449    Temodar; Avastin; CPT11
+\end{verbatim}
+}
+
+Two identifier rows are given because the task sheet uses the short participant
+code (\verb|5950|) whereas the join is done on the full patient barcode
+(\verb|TCGA-19-5950|), which is the unambiguous identifier.
+
+\subsection{\texttt{aligned}}
+
+The same table padded into aligned columns for reading on a terminal.
+Convenient for a handful of patients, unwieldy for hundreds.
+
+\subsection{\texttt{long}}
+
+One record per line --- \verb|patient_barcode|, \verb|patient_id|,
+\verb|feature|, \verb|value| --- with a separate line for each value where a
+patient has several. This stays narrow however many patients are selected and
+is the easiest form to load into R, a spreadsheet or a database.
+
+\subsection{\texttt{list}}
+
+Only the identifiers of the selected patients, for when the cohort is wanted
+without the values.
+
+\subsection{The summary on standard error}
+
+Unless \verb|--quiet| is given, a summary is written to standard error --- never
+to the output file, so redirection stays clean. It reports the delimiter and
+column shift detected in each file, how many rows were read and how many
+belonged to the cohort, how many patients carry a value for each individual
+feature, and how many patients were finally selected. The per-feature coverage
+line is the quickest way to see \emph{why} a result is small: a single sparse
+feature can dominate the outcome.
+
+\section{How the data are interpreted}
+
+These are the points the task sheet leaves open; they determine the result and
+are therefore stated explicitly.
+
+\textbf{Joining samples to patients.} A sample barcode such as
+\verb|TCGA-28-2513-01A-01R-1850-01| and a patient barcode such as
+\verb|TCGA-28-2513| share their first three hyphen-separated fields, per the
+TCGA nomenclature at
+\url{https://docs.gdc.cancer.gov/Encyclopedia/pages/TCGA_Barcode/}. Those three
+fields are the join key. A patient contributing several samples to the
+expression matrix therefore counts once.
+
+\textbf{Two file dialects, detected automatically.} The clinical tables occur in
+two shapes and the program handles both without being told which it has been
+given:
+
+\begin{itemize}
+\item \emph{GDC ``biotab''}: tab separated, unquoted, with one or two extra
+      descriptive header lines (display names, CDE identifiers) before the data.
+\item \emph{R \texttt{write.csv} output}: comma separated, quoted, and carrying
+      an unnamed leading row-name column, so each data row holds one field more
+      than the header and every column is shifted by one.
+\end{itemize}
+
+The delimiter is taken from the header line, counting tabs and commas outside
+quoted sections. The column shift is then measured by testing which alignment
+makes the \verb|bcr_patient_barcode| column actually contain TCGA barcodes.
+Any row that still fails that test is a descriptive header row and is skipped.
+This is more robust than assuming a fixed number of header lines. Quoted fields
+are parsed per RFC 4180, so a value may itself contain the delimiter --- which
+does occur in the real tables --- and a doubled quote inside a quoted field is
+read as a literal quote.
+
+The position of \verb|bcr_patient_barcode| is likewise not assumed: it is
+located by name, and in \verb|clinical_followup_GBM.txt| it is in fact the last
+column rather than the first.
+
+\textbf{What counts as a missing value.} A patient must have a value for each
+requested feature. A cell is treated as \emph{not} a value when it is empty,
+when it is a bare null token (\verb|NA|, \verb|N/A|, \verb|null|, \verb|NaN|,
+\verb|-|, \verb|--|, \verb|.|), or when it is one of the bracketed TCGA
+placeholders (\verb|[Not Available]|, \verb|[Unknown]|, \verb|[Not Applicable]|,
+\verb|[Not Evaluated]|, \verb|[Pending]|, \verb|[Discrepancy]|). All of these
+record the \emph{absence} of information, so counting them as values would
+select patients whose data are not in fact present. Should you wish to disagree
+on the bracketed forms, \verb|--bracketed-as-value| flips that half of the rule.
+
+\textbf{One patient, many rows.} The follow-up and drug tables hold several rows
+per patient. All are read, and the distinct non-missing values of a feature are
+collected and joined with \verb|"; "| (changeable via \verb|--multi-sep|). A
+patient given both Temodar and Avastin thus shows both drug names; a value
+repeated across rows is reported once.
+
+\textbf{Features occurring in more than one file.} Several column names appear
+in more than one clinical table --- \verb|radiation_therapy| and
+\verb|primary_therapy_outcome_success| appear in both the patient and follow-up
+tables, for instance. Every occurrence is read and the values pooled, so a value
+found in any file satisfies the feature. This matters: patients whose
+\verb|radiation_therapy| cell is empty in the patient table but populated in the
+follow-up table are correctly retained.
+
+\textbf{Patients missing from the clinical files.} As the task sheet notes, some
+patients in the expression matrix have no row in some or all clinical files.
+Such a patient has no value for the affected features and is not selected.
+Patients present in the clinical files but absent from the expression matrix are
+never considered.
+
+\textbf{ASCII output.} Any tab, newline or non-ASCII byte occurring inside a
+value is replaced (by a space and \verb|?| respectively) so the output remains
+plain ASCII and a well-formed tab-separated table.
+
+\section{Performance}
+
+Only the header line of the expression matrix is read, so the gene rows never
+enter memory. The clinical files are read once each in a single streaming pass,
+buffering at most one hundred rows to measure the column shift, and only rows
+belonging to the RNA-seq cohort are retained. Runtime is thus governed by the
+size of the clinical tables rather than the expression matrix, and memory use is
+proportional to the number of selected patients times the number of requested
+features. On the supplied data the program completes in a few tens of
+milliseconds.
+
+\section{Self-test}
+
+\begin{verbatim}
+  make test
+\end{verbatim}
+
+This generates small synthetic data files imitating both dialects and checks the
+results against the outcome worked out by hand. The fixtures deliberately
+include the awkward cases: multi-line headers, two samples for one patient, two
+drug rows for one patient, bracketed placeholders, unquoted \verb|NA|, a comma
+inside a quoted field, a column appearing in two files, a barcode column that is
+last rather than first, the row-name offset, CRLF line endings, empty trailing
+cells, a patient with RNA-seq but no clinical record, and a patient with a
+clinical record but no RNA-seq. Twenty-one checks are run and all should report
+\verb|ok|.
+
+\section{Files}
+
+\begin{tabular}{@{}ll@{}}
+\hline
+Path & Contents \\
+\hline
+\verb|src/main.cpp|            & the complete program \\
+\verb|Makefile|                & build, test and typeset targets \\
+\verb|README.tex|              & this document \\
+\verb|README.txt|              & plain ASCII quick-start \\
+\verb|examples/features.txt|   & the nine-feature input file from the task sheet \\
+\verb|tests/make_fixtures.sh|  & generates the synthetic test data \\
+\verb|tests/run_tests.sh|      & the self-test \\
+\hline
+\end{tabular}
+
+To typeset this document: \verb|make readme| (or \verb|pdflatex README.tex|).
+
+\end{document}
