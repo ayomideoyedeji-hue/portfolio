@@ -131,5 +131,7 @@ FILES
   README.tex              full documentation (LaTeX)
   README.txt              this file
   examples/features.txt   the nine-feature input file from the task sheet
+  examples/example-output.txt       the result for the supplied data
+  examples/example-output-long.txt  the same result in long form
   tests/make_fixtures.sh  generates the synthetic test data
   tests/run_tests.sh      the self-test

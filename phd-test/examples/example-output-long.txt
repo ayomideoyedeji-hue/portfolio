@@ -1,0 +1,26 @@
+patient_barcode	patient_id	feature	value
+TCGA-19-5960	5960	primary_therapy_outcome_success	Stable Disease
+TCGA-19-5960	5960	person_neoplasm_cancer_status	TUMOR FREE
+TCGA-19-5960	5960	person_neoplasm_cancer_status	WITH TUMOR
+TCGA-19-5960	5960	age_at_initial_pathologic_diagnosis	56
+TCGA-19-5960	5960	tumor_tissue_site	Brain
+TCGA-19-5960	5960	drug_name	Temodar
+TCGA-19-5960	5960	drug_name	Avastin
+TCGA-19-5960	5960	therapy_types	Chemotherapy
+TCGA-19-5960	5960	route_of_administrations	PO
+TCGA-19-5960	5960	new_tumor_events	YES382RecurrenceNONO382Locoregional DiseaseYES396NONO
+TCGA-19-5960	5960	radiation_therapy	YES
+TCGA-28-5208	5208	primary_therapy_outcome_success	Progressive Disease
+TCGA-28-5208	5208	person_neoplasm_cancer_status	WITH TUMOR
+TCGA-28-5208	5208	age_at_initial_pathologic_diagnosis	52
+TCGA-28-5208	5208	tumor_tissue_site	Brain
+TCGA-28-5208	5208	drug_name	Temodar
+TCGA-28-5208	5208	drug_name	Avastin
+TCGA-28-5208	5208	drug_name	CPT11
+TCGA-28-5208	5208	therapy_types	Chemotherapy
+TCGA-28-5208	5208	route_of_administrations	PO
+TCGA-28-5208	5208	route_of_administrations	IV
+TCGA-28-5208	5208	new_tumor_events	148YESYES
+TCGA-28-5208	5208	new_tumor_events	148Progression of DiseaseYESYES
+TCGA-28-5208	5208	new_tumor_events	Progression of DiseaseYESNO
+TCGA-28-5208	5208	radiation_therapy	YES

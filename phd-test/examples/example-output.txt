@@ -1,0 +1,11 @@
+patient_barcode	TCGA-19-5960	TCGA-28-5208
+patient_id	5960	5208
+primary_therapy_outcome_success	Stable Disease	Progressive Disease
+person_neoplasm_cancer_status	TUMOR FREE; WITH TUMOR	WITH TUMOR
+age_at_initial_pathologic_diagnosis	56	52
+tumor_tissue_site	Brain	Brain
+drug_name	Temodar; Avastin	Temodar; Avastin; CPT11
+therapy_types	Chemotherapy	Chemotherapy
+route_of_administrations	PO	PO; IV
+new_tumor_events	YES382RecurrenceNONO382Locoregional DiseaseYES396NONO	148YESYES; 148Progression of DiseaseYESYES; Progression of DiseaseYESNO
+radiation_therapy	YES	YES
