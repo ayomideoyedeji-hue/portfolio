@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An hourly n8n loop where Claude decides buy, sell or hold and a hard-coded risk layer has the final say. Paper-trades a $10k portfolio.">
+    <link rel="icon" type="image/svg+xml" href="intellivo-icon.svg">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ayomideoyedeji-hue.github.io/portfolio/case-study-trading-bot.html">
+    <meta property="og:title" content="AI Crypto Trading Bot — Case Study">
+    <meta property="og:description" content="An hourly n8n loop where Claude decides buy, sell or hold and a hard-coded risk layer has the final say. Paper-trades a $10k portfolio.">
+    <meta property="og:image" content="https://ayomideoyedeji-hue.github.io/portfolio/photo.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Crypto Trading Bot — Case Study">
+    <meta name="twitter:description" content="An hourly n8n loop where Claude decides buy, sell or hold and a hard-coded risk layer has the final say. Paper-trades a $10k portfolio.">
+    <meta name="twitter:image" content="https://ayomideoyedeji-hue.github.io/portfolio/photo.jpg">
+    <title>AI Crypto Trading Bot — Case Study | Efioshomoshi Oyedeji</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="wordmark" aria-label="IntellivoAI home"><span class="wm-text">intellivo</span><span class="wm-ai">AI</span></a>
+        <a href="index.html#projects" class="nav-back">&larr; All work</a>
+    </nav>
+        <div class="case-hero">
+        <div class="case-tag">Case Study</div>
+        <h1>AI Crypto Trading Bot &mdash;<br><span>Claude Decides, Rules Decide Last</span></h1>
+        <p class="subtitle">An hourly n8n loop that reads the BTC market, computes the usual indicators, and asks Claude whether to buy, sell or hold. A hard-coded risk layer has the final say. It runs in paper mode against a simulated $10,000 portfolio.</p>
+        <div class="case-meta">
+            <div class="meta-item"><label>Platform</label><span>n8n Cloud</span></div>
+            <div class="meta-item"><label>AI Model</label><span>Claude Sonnet</span></div>
+            <div class="meta-item"><label>Nodes</label><span>5</span></div>
+            <div class="meta-item"><label>Mode</label><span>Paper trading</span></div>
+        </div>
+    </div>
+    <div class="case-content">
+        <div class="section-block">
+            <h2><span class="num">1</span> The Problem</h2>
+            <p>Plenty of people want to know whether an LLM can make sensible trading calls. Most experiments hand the model the keys, so when it's confidently wrong, real money moves. <strong>I wanted to see what the model would decide, while making sure it could never do anything reckless.</strong></p>
+            <p>So the design splits two jobs. The AI makes the judgement call, and plain code enforces the limits.</p>
+        </div>
+        <div class="section-block">
+            <h2><span class="num">2</span> How It Works</h2>
+            <div class="flow-diagram">
+                <h3>Workflow Flow</h3>
+                <div class="flow-steps">
+                    <span class="flow-step highlight">Every Hour</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Binance Candles (BTCUSDT)</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">RSI &middot; SMA &middot; MACD &middot; Trend</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">Claude Decision</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">Risk Layer + Simulated Fill</span>
+                </div>
+            </div>
+            <p>Every hour the workflow pulls the last 100 hourly candles from Binance's public market data, so no exchange keys are needed. A <strong>Code node</strong> calculates RSI(14), the 20- and 50-period moving averages, MACD and the trend, and loads the current paper portfolio.</p>
+            <p><strong>Claude</strong> gets the indicators and the portfolio and returns a decision (buy, sell or hold) with a confidence score and its reasoning, as JSON. The <strong>risk layer</strong> then checks it before anything is simulated:</p>
+            <p>&bull; Anything below 0.55 confidence becomes a hold.<br>&bull; No single buy can use more than 25% of available cash.<br>&bull; It can't buy without cash or sell without a position.<br>&bull; A 0.1% fee is charged on every fill, so results aren't flattering.</p>
+            <p>The portfolio (cash, position, entry price and full trade history) is kept in n8n's <strong>workflow static data</strong>, so it carries over between runs with no database.</p>
+        </div>
+        <div class="section-block">
+            <h2><span class="num">3</span> Design Decisions</h2>
+            <div class="results-grid">
+                <div class="result-card"><div class="result-icon">🧠</div><span class="result-val">AI judges</span><span class="result-label">Claude weighs the signals</span></div>
+                <div class="result-card"><div class="result-icon">🛡️</div><span class="result-val">Code limits</span><span class="result-label">Guardrails the AI can't override</span></div>
+                <div class="result-card"><div class="result-icon">📄</div><span class="result-val">Paper first</span><span class="result-label">$10k simulated, no real money</span></div>
+                <div class="result-card"><div class="result-icon">🗄️</div><span class="result-val">No database</span><span class="result-label">State kept in workflow static data</span></div>
+            </div>
+            <p>Moving to live trading means swapping one block: the simulated fill becomes a signed Binance order. <strong>The risk layer stays exactly as it is.</strong> The rules that protect the paper portfolio are the same rules that would protect a real one.</p>
+        </div>
+        <div class="section-block">
+            <h2><span class="num">4</span> Tech Stack</h2>
+            <div class="tag-list">
+                <span class="tag">n8n</span><span class="tag">Claude (Anthropic)</span><span class="tag">Binance Market Data</span>
+                <span class="tag">JavaScript (Code node)</span><span class="tag">Technical Indicators</span><span class="tag">Workflow Static Data</span><span class="tag">Schedule Trigger</span>
+            </div>
+        </div>
+        <div class="case-cta">
+            <h3>Want an AI decision loop with guardrails you control?</h3>
+            <p>The same pattern works for pricing, approvals, inventory, or any decision you want AI to help with, as long as rules stay in charge.</p>
+            <a href="index.html#contact" class="btn btn-primary">Get In Touch</a>
+        </div>
+    </div>
+    <footer>
+        <a href="index.html" class="wordmark" aria-label="IntellivoAI"><span class="wm-text">intellivo</span><span class="wm-ai">AI</span></a>
+        <span>&copy; 2026 Efioshomoshi Oyedeji</span>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM Agents Portfolio — Case Study | Efi Oyedeji</title>
+    <meta name="description" content="9 generic project-management agents exposing 47 distinct PM functions over webhooks — drop-in AI PMO for teams without a dedicated PM.">
+    <link rel="icon" type="image/svg+xml" href="intellivo-icon.svg">
+    <meta property="og:title" content="PM Agents Portfolio — Case Study">
+    <meta property="og:description" content="9 agents, 47 modes. Webhook in, JSON out. Drop-in AI PMO built on n8n + Claude Sonnet 4.5.">
+    <meta property="og:image" content="https://ayomideoyedeji-hue.github.io/portfolio/photo.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="wordmark" aria-label="IntellivoAI home"><span class="wm-text">intellivo</span><span class="wm-ai">AI</span></a>
+        <a href="index.html#projects" class="nav-back">&larr; Back to Projects</a>
+    </nav>
+
+    <div class="case-hero">
+        <div class="case-tag">Case Study</div>
+        <h1>PM Agents Portfolio &mdash;<br><span>47 Functions, 9 Agents</span></h1>
+        <p class="subtitle">A productized AI PMO: 9 generic project-management agents exposing 47 distinct PM functions over webhooks. Plug into Slack, Linear, Notion, or anything that speaks HTTP. Built on n8n + Claude Sonnet 4.5.</p>
+        <div class="case-meta">
+            <div class="meta-item"><label>Platform</label><span>n8n Cloud</span></div>
+            <div class="meta-item"><label>AI Model</label><span>Claude Sonnet 4.5</span></div>
+            <div class="meta-item"><label>Agents</label><span>9</span></div>
+            <div class="meta-item"><label>Modes</label><span>47</span></div>
+        </div>
+    </div>
+
+    <div class="case-content">
+
+        <div class="section-block">
+            <h2><span class="num">1</span> The Problem</h2>
+            <p>Most small and mid-size teams don't have a dedicated project manager &mdash; the role gets absorbed by founders, eng leads, and ops people who don't have time to do it well. They cobble together Linear, Notion, Slack, and a spreadsheet, but the high-leverage PM work (scope clarity, stakeholder updates, risk tracking, sentiment, decision logs) almost never happens.</p>
+            <p>Existing AI PM tools force you onto their platform. What's missing: <strong>a clean HTTP API for each PM function</strong> that any tool, automation, or human can call.</p>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">2</span> Architecture</h2>
+            <p>Every agent follows the same shape: webhook in, Claude in the middle, JSON envelope out. A single <strong>mode</strong> field routes the request to the right system prompt, so one agent can handle 4&ndash;7 sub-functions without spinning up new workflows.</p>
+
+            <div class="flow-diagram">
+                <h3>Request flow (all 9 agents)</h3>
+                <div class="flow-steps">
+                    <span class="flow-step">POST /webhook/pm-&lt;agent&gt;</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Webhook</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">Route by Mode</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">Claude Sonnet 4.5</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Parse JSON</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Envelope</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Respond</span>
+                </div>
+            </div>
+
+            <p>Request shape (universal):</p>
+            <div class="code-block">{
+  <span class="k">"mode"</span>: <span class="s">"&lt;mode-name&gt;"</span>,
+  <span class="k">"input"</span>: <span class="s">"&lt;main content&gt;"</span>,
+  <span class="k">"context"</span>: { <span class="s">"..."</span>: <span class="s">"..."</span> }
+}</div>
+
+            <p>Response shape (universal):</p>
+            <div class="code-block">{
+  <span class="k">"agent"</span>: <span class="s">"&lt;id&gt;"</span>,
+  <span class="k">"mode"</span>: <span class="s">"..."</span>,
+  <span class="k">"result"</span>: &lt;parsed JSON or string&gt;,
+  <span class="k">"raw"</span>: <span class="s">"..."</span>,
+  <span class="k">"ts"</span>: <span class="s">"ISO"</span>
+}</div>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">3</span> The 9 Agents</h2>
+
+            <div class="agent-grid">
+                <div class="agent-card">
+                    <div class="agent-head"><h4>Planning &amp; Strategy</h4><span class="agent-count">7 modes</span></div>
+                    <p>Scope, roadmap, milestones, dependencies, risk, effort estimation, OKRs.</p>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-head"><h4>Task &amp; Workflow</h4><span class="agent-count">6 modes</span></div>
+                    <p>Triage, backlog grooming, sprint planning, standups, deadlines, workload balancing.</p>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-head"><h4>Communication</h4><span class="agent-count">6 modes</span></div>
+                    <p>Meeting summaries, status reports, message triage, audience translation, decision logs, meeting scheduling.</p>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-head"><h4>Documentation</h4><span class="agent-count">5 modes</span></div>
+                    <p>PRD drafting, wiki updates, onboarding plans, changelogs, knowledge search.</p>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-head"><h4>Monitoring &amp; Reporting</h4><span class="agent-count">6 modes</span></div>
+                    <p>Velocity, burndown, budget, resource utilization, RAG health, anomaly detection.</p>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-head"><h4>Stakeholder &amp; Client</h4><span class="agent-count">4 modes</span></div>
+                    <p>Client updates, feedback synthesis, scope-change comms, sentiment analysis.</p>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-head"><h4>Execution &amp; Automation</h4><span class="agent-count">5 modes</span></div>
+                    <p>Ticket updates, PR-to-ticket linking, QA coordination, release management, incident command.</p>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-head"><h4>People &amp; Performance</h4><span class="agent-count">4 modes</span></div>
+                    <p>1:1 prep, review drafts, sentiment/burnout signals, skill-gap analysis.</p>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-head"><h4>Specialized PM</h4><span class="agent-count">4 modes</span></div>
+                    <p>Compliance tracking, vendor management, procurement, cross-team conflict resolution.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">4</span> Example: Triaging an Incoming Task</h2>
+            <div class="code-block">curl -X POST https://efiayomide.app.n8n.cloud/webhook/pm-tasks \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{
+    "mode": "triage_task",
+    "input": "Login button is broken on Safari iOS 17 — multiple users reporting",
+    "context": { "team": "frontend" }
+  }'</span></div>
+            <p>Response is a fully structured triage object &mdash; category, severity, suggested assignee group, suggested next action, rationale. Drop it straight into Linear, fire it into Slack, or pipe it back into another n8n workflow.</p>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">5</span> Why This Beats Buying a Tool</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-icon">/</div>
+                    <span class="result-val">47</span>
+                    <span class="result-label">PM functions available</span>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">{}</div>
+                    <span class="result-val">JSON</span>
+                    <span class="result-label">Clean response envelope</span>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">+</div>
+                    <span class="result-val">Any</span>
+                    <span class="result-label">Tool can call it</span>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">$</div>
+                    <span class="result-val">~$0.01</span>
+                    <span class="result-label">Per invocation</span>
+                </div>
+            </div>
+            <p>You don't buy seats. You don't get locked in. You don't lose the PMO when you swap project tools. The agents are <strong>generic by design</strong> &mdash; they work for software teams, agencies, consultancies, ops orgs.</p>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">6</span> Tech Stack</h2>
+            <div class="tag-list">
+                <span class="tag">n8n Cloud</span>
+                <span class="tag">Claude Sonnet 4.5</span>
+                <span class="tag">Webhook API</span>
+                <span class="tag">Structured JSON Output</span>
+                <span class="tag">Multi-Mode Routing</span>
+                <span class="tag">Node.js Builder Script</span>
+            </div>
+        </div>
+
+        <div class="case-cta">
+            <h3>Want this wired into your team's stack?</h3>
+            <p>I'll deploy the PM agents into your n8n (or mine), wire them to Slack/Linear/Notion, and tune the prompts to your team's voice.</p>
+            <a href="index.html#contact" class="btn btn-primary">Get In Touch</a>
+        </div>
+
+    </div>
+    <footer>
+        <a href="index.html" class="wordmark" aria-label="IntellivoAI"><span class="wm-text">intellivo</span><span class="wm-ai">AI</span></a>
+        <span>&copy; 2026 Efioshomoshi Oyedeji</span>
+    </footer>
+</body>
+</html>

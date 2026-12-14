@@ -3,1088 +3,383 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Efioshomoshi Oyedeji | AI Engineer</title>
-    <style>
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-primary: #0a0a0f;
-            --bg-secondary: #12121a;
-            --bg-card: #16161f;
-            --text-primary: #e8e8f0;
-            --text-secondary: #8888a0;
-            --accent: #6c5ce7;
-            --accent-glow: rgba(108, 92, 231, 0.4);
-            --accent-2: #00d2ff;
-            --accent-2-glow: rgba(0, 210, 255, 0.3);
-            --gradient: linear-gradient(135deg, #6c5ce7, #00d2ff);
-            --border: rgba(255, 255, 255, 0.06);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* ===== NAVIGATION ===== */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            background: rgba(10, 10, 15, 0.85);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-logo {
-            font-size: 1.2rem;
-            font-weight: 700;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            gap: 5px;
-        }
-
-        .hamburger span {
-            width: 25px;
-            height: 2px;
-            background: var(--text-primary);
-            transition: 0.3s;
-        }
-
-        /* ===== HERO SECTION ===== */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            padding: 2rem;
-            overflow: hidden;
-        }
-
-        .hero-bg {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-        }
-
-        .hero-bg::before {
-            content: '';
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            border-radius: 50%;
-            background: radial-gradient(circle, var(--accent-glow), transparent 70%);
-            top: -100px;
-            right: -100px;
-            animation: float 8s ease-in-out infinite;
-        }
-
-        .hero-bg::after {
-            content: '';
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            background: radial-gradient(circle, var(--accent-2-glow), transparent 70%);
-            bottom: -150px;
-            left: -100px;
-            animation: float 10s ease-in-out infinite reverse;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(30px, -30px) scale(1.05); }
-            66% { transform: translate(-20px, 20px) scale(0.95); }
-        }
-
-        .grid-overlay {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-            background-size: 60px 60px;
-            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-        }
-
-        .hero-content {
-            text-align: center;
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            padding: 0.4rem 1.2rem;
-            border: 1px solid var(--accent);
-            border-radius: 50px;
-            font-size: 0.8rem;
-            color: var(--accent);
-            margin-bottom: 1.5rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero h1 .gradient-text {
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 1.15rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto 2.5rem;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 0.8rem 2rem;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-primary {
-            background: var(--gradient);
-            color: white;
-            box-shadow: 0 4px 20px var(--accent-glow);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 30px var(--accent-glow);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--text-primary);
-            border: 1px solid var(--border);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--accent);
-            background: rgba(108, 92, 231, 0.1);
-        }
-
-        /* ===== SECTION SHARED ===== */
-        section {
-            padding: 6rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-label {
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 3px;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-        }
-
-        .section-title {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-
-        .section-desc {
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin-bottom: 3rem;
-        }
-
-        /* ===== PROJECTS ===== */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .project-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 0;
-            transition: all 0.4s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(108, 92, 231, 0.3);
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .project-banner {
-            height: 160px;
-            position: relative;
-            overflow: hidden;
-            padding: 1rem;
-        }
-
-        .project-banner::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, transparent 50%, var(--bg-card) 100%);
-            z-index: 1;
-        }
-
-        .project-card:nth-child(1) .project-banner { background: linear-gradient(135deg, #6c5ce7, #a855f7); }
-        .project-card:nth-child(2) .project-banner { background: linear-gradient(135deg, #00d2ff, #3a7bd5); }
-        .project-card:nth-child(3) .project-banner { background: linear-gradient(135deg, #11998e, #38ef7d); }
-        .project-card:nth-child(4) .project-banner { background: linear-gradient(135deg, #fc4a1a, #f7b733); }
-        .project-card:nth-child(5) .project-banner { background: linear-gradient(135deg, #667eea, #764ba2); }
-        .project-card:nth-child(6) .project-banner { background: linear-gradient(135deg, #f093fb, #f5576c); }
-        .project-card:nth-child(7) .project-banner { background: linear-gradient(135deg, #4facfe, #00f2fe); }
-        .project-card:nth-child(8) .project-banner { background: linear-gradient(135deg, #43e97b, #38f9d7); }
-        .project-card:nth-child(9) .project-banner { background: linear-gradient(135deg, #fa709a, #fee140); }
-        .project-card:nth-child(10) .project-banner { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
-
-        .workflow-nodes {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            height: 100%;
-            overflow: hidden;
-            flex-wrap: wrap;
-            align-content: center;
-        }
-
-        .wf-node {
-            background: rgba(255,255,255,0.2);
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255,255,255,0.3);
-            border-radius: 6px;
-            padding: 3px 8px;
-            font-size: 0.6rem;
-            color: white;
-            white-space: nowrap;
-            font-weight: 600;
-            letter-spacing: 0.3px;
-        }
-
-        .wf-arrow {
-            color: rgba(255,255,255,0.5);
-            font-size: 0.7rem;
-        }
-
-        .project-body {
-            padding: 1.5rem 2rem 2rem;
-        }
-
-        .project-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.6rem;
-        }
-
-        .project-card p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            margin-bottom: 1.2rem;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .project-tags span {
-            padding: 0.25rem 0.7rem;
-            background: rgba(108, 92, 231, 0.1);
-            border: 1px solid rgba(108, 92, 231, 0.2);
-            border-radius: 6px;
-            font-size: 0.75rem;
-            color: var(--accent);
-        }
-
-        /* ===== SKILLS ===== */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-category h3 {
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-        }
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-        }
-
-        .skill-pill {
-            padding: 0.5rem 1rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.85rem;
-            transition: all 0.3s;
-            cursor: default;
-        }
-
-        .skill-pill:hover {
-            border-color: var(--accent);
-            background: rgba(108, 92, 231, 0.1);
-            transform: translateY(-2px);
-        }
-
-        /* ===== CONTACT ===== */
-        #contact {
-            text-align: center;
-        }
-
-        .contact-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 3rem;
-            max-width: 600px;
-            margin: 0 auto;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .contact-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--gradient);
-        }
-
-        .contact-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .contact-card p {
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-        }
-
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 2rem;
-            text-align: left;
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            background: var(--bg-primary);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            color: var(--text-primary);
-            font-family: inherit;
-            font-size: 0.9rem;
-            transition: border-color 0.3s;
-        }
-
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-        }
-
-        .contact-form textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        .contact-form button {
-            padding: 0.8rem 2rem;
-            background: var(--gradient);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 4px 20px var(--accent-glow);
-        }
-
-        .contact-form button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 30px var(--accent-glow);
-        }
-
-        .contact-socials {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .contact-link {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.7rem 1.5rem;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            text-decoration: none;
-            color: var(--text-primary);
-            transition: all 0.3s;
-            font-size: 0.9rem;
-        }
-
-        .contact-link:hover {
-            border-color: var(--accent);
-            background: rgba(108, 92, 231, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .contact-link svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        /* ===== FOOTER ===== */
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            border-top: 1px solid var(--border);
-        }
-
-        /* ===== SCROLL ANIMATIONS ===== */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                background: rgba(10, 10, 15, 0.95);
-                backdrop-filter: blur(20px);
-                padding: 1rem 2rem;
-                gap: 1rem;
-                border-bottom: 1px solid var(--border);
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            section {
-                padding: 4rem 1.5rem;
-            }
-        }
-
-        /* ===== PARTICLES ===== */
-        .particle {
-            position: absolute;
-            width: 3px;
-            height: 3px;
-            background: var(--accent);
-            border-radius: 50%;
-            opacity: 0;
-            animation: sparkle 4s infinite;
-        }
-
-        @keyframes sparkle {
-            0%, 100% { opacity: 0; transform: scale(0); }
-            50% { opacity: 0.6; transform: scale(1); }
-        }
-
-        /* ===== HERO AVATAR ===== */
-        .hero-avatar {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            margin: 0 auto 1.8rem;
-            position: relative;
-            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.3), 0 0 50px rgba(108, 92, 231, 0.35);
-            animation: avatarPulse 4s ease-in-out infinite;
-            overflow: hidden;
-        }
-
-        .hero-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-            display: block;
-        }
-
-        @keyframes avatarPulse {
-            0%, 100% { box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.2), 0 0 40px rgba(108, 92, 231, 0.3); }
-            50% { box-shadow: 0 0 0 8px rgba(108, 92, 231, 0.1), 0 0 60px rgba(0, 210, 255, 0.35); }
-        }
-
-        /* ===== ABOUT SECTION ===== */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .about-text p {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            line-height: 1.8;
-            margin-bottom: 1.2rem;
-        }
-
-        .about-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.5rem;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-        .stat-card:hover {
-            border-color: rgba(108, 92, 231, 0.4);
-            transform: translateY(-3px);
-        }
-
-        .stat-card .stat-number {
-            font-size: 2rem;
-            font-weight: 800;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            display: block;
-        }
-
-        .stat-card .stat-label {
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            margin-top: 0.3rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* ===== PROJECT LINK ===== */
-        .project-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            color: var(--accent);
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-decoration: none;
-            margin-top: 1rem;
-            transition: gap 0.2s;
-        }
-
-        .project-link:hover {
-            gap: 0.7rem;
-        }
-
-        @media (max-width: 768px) {
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .about-stats {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-    </style>
+    <title>Efi Oyedeji — AI Automation Engineer | n8n + OpenAI</title>
+    <meta name="description" content="I build AI automations for small businesses and ops teams using n8n, OpenAI, and Claude. From WhatsApp order bots to voice agents for trades, see how I ship working systems.">
+    <meta name="author" content="Efioshomoshi Oyedeji">
+    <link rel="icon" type="image/svg+xml" href="intellivo-icon.svg">
+    <link rel="canonical" href="https://ayomideoyedeji-hue.github.io/portfolio/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ayomideoyedeji-hue.github.io/portfolio/">
+    <meta property="og:title" content="Efi Oyedeji — AI Automation Engineer">
+    <meta property="og:description" content="AI automations for small businesses and ops teams. n8n + OpenAI + Claude. WhatsApp bots, voice agents, recruiter agents, and more.">
+    <meta property="og:image" content="https://ayomideoyedeji-hue.github.io/portfolio/photo.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Efi Oyedeji — AI Automation Engineer">
+    <meta name="twitter:description" content="AI automations for small businesses and ops teams. n8n + OpenAI + Claude.">
+    <meta name="twitter:image" content="https://ayomideoyedeji-hue.github.io/portfolio/photo.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
     <!-- NAVIGATION -->
     <nav>
-        <a href="#" class="nav-logo"><img src="logo.svg" alt="Efiayomide AI" height="36" style="display:block;"></a>
+        <a href="#" class="wordmark" aria-label="IntellivoAI home"><span class="wm-text">intellivo</span><span class="wm-ai">AI</span></a>
         <ul class="nav-links">
             <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#teaching">Teaching</a></li>
+            <li><a href="#writing">Writing</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
-        <div class="hamburger" onclick="toggleMenu()">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+        <button class="hamburger" onclick="toggleMenu()" aria-label="Open menu"><span></span><span></span><span></span></button>
     </nav>
 
     <!-- HERO -->
     <section class="hero">
-        <div class="hero-bg">
-            <div class="grid-overlay"></div>
-        </div>
-        <div class="hero-content reveal">
-            <div class="hero-avatar"><img src="photo.jpg" alt="Efioshomoshi Oyedeji"></div>
-            <div class="hero-badge">AI Engineer</div>
-            <h1>
-                Hi, I'm <span class="gradient-text">Efioshomoshi</span><br>
-                I build intelligent systems
-            </h1>
-            <p>
-                AI Engineer specializing in automation, intelligent workflows, and machine learning solutions that transform how businesses operate.
-            </p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn btn-primary">View My Work</a>
-                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+        <div style="width:100%">
+            <div class="hero-grid">
+                <div class="reveal">
+                    <span class="label">Efi Oyedeji &middot; AI Engineer &middot; n8n &middot; OpenAI &middot; Claude</span>
+                    <h1>I build AI that does the work.</h1>
+                    <p class="hero-lede">Automations for small businesses and ops teams. WhatsApp order bots, voice agents that answer after-hours calls, research agents that brief you before a meeting. Working systems, not slide decks.</p>
+                    <div class="prompt" aria-hidden="true">&gt; what can it automate for you?<span class="caret"></span></div>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">See the work</a>
+                        <a href="#contact" class="btn btn-outline">Get in touch</a>
+                    </div>
+                </div>
+                <div class="hero-photo reveal">
+                    <img src="photo.jpg" alt="Efioshomoshi (Efi) Oyedeji">
+                </div>
+            </div>
+            <div class="stats reveal">
+                <div class="stat"><span class="stat-number">14</span><span class="stat-label">Projects shipped</span></div>
+                <div class="stat"><span class="stat-number">47</span><span class="stat-label">PM agent modes</span></div>
+                <div class="stat"><span class="stat-number">7</span><span class="stat-label">Voice agents for trades</span></div>
+                <div class="stat"><span class="stat-number">1</span><span class="stat-label">Live bootcamp taught</span></div>
             </div>
         </div>
     </section>
 
     <!-- ABOUT -->
     <section id="about">
-        <div class="reveal">
-            <p class="section-label">About Me</p>
-            <h2 class="section-title">Who I Am</h2>
-        </div>
-        <div class="about-grid reveal">
-            <div class="about-text">
-                <p>Hey, I'm Efioshomoshi — most people just call me Efi. I'm an AI Engineer who genuinely gets excited about automation. Not in a buzzword way, but in a "wait, we could just make this run itself" kind of way.</p>
-                <p>I build things that connect systems, cut out the manual back-and-forth, and let people focus on work that actually needs a human. My stack is n8n and OpenAI — and I've used them to build everything from WhatsApp order bots for food businesses to job hunting pipelines that write their own cover letters.</p>
-                <p>Outside of building, I'm usually pulling apart some new AI model to see what it can actually do, or figuring out how to make two systems talk to each other that were never designed to. That's honestly the part I enjoy most.</p>
+        <div class="about-grid section-head reveal">
+            <div>
+                <span class="label">01 / About</span>
+                <h2>Project manager turned AI engineer.</h2>
             </div>
-            <div class="about-stats">
-                <div class="stat-card">
-                    <span class="stat-number">10+</span>
-                    <span class="stat-label">Projects Built</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number">5+</span>
-                    <span class="stat-label">AI Agents Deployed</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number">n8n</span>
-                    <span class="stat-label">Primary Platform</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number">OpenAI</span>
-                    <span class="stat-label">AI Backbone</span>
-                </div>
+            <div class="about-text">
+                <p>I'm Efioshomoshi. Most people call me Efi. I spent five years delivering projects before I started automating them. Now I build the systems that take the manual back-and-forth out of a business.</p>
+                <p>My stack is n8n, OpenAI and Claude. I've used it to build WhatsApp order bots for food businesses, voice agents for plumbers, a recruiter that screens a CV inbox, and a job-hunting pipeline that writes its own cover letters.</p>
+                <p>I also teach. My live bootcamp, Build Your First Agent, takes people from zero to five working agents in three weeks.</p>
             </div>
         </div>
     </section>
 
     <!-- PROJECTS -->
     <section id="projects">
-        <div class="reveal">
-            <p class="section-label">Portfolio</p>
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="section-desc">A selection of AI and automation projects I've built — from intelligent agents to end-to-end workflow systems.</p>
+        <div class="section-head reveal">
+            <span class="label">02 / Work</span>
+            <h2 class="section-title">Featured projects</h2>
+            <p class="section-desc">Agents and end-to-end workflows, each with a case study that shows how it works and what it replaced.</p>
         </div>
 
         <div class="projects-grid">
-            <div class="project-card reveal">
-                <div class="project-banner"><div class="workflow-nodes"><span class="wf-node">Job Form</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Scrape Jobs</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Filter</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Check Relevance</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Filter Sponsors</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Write Cover Letter</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Write CV</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Gmail</span></div></div>
+            <article class="project-card reveal">
+                <div class="pipe"><span class="wf-node">Inbound Call</span><span class="wf-arrow">&rarr;</span><span class="wf-node ai">Retell Agent</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Triage</span><span class="wf-arrow">&rarr;</span><span class="wf-node">SMS Owner</span><span class="wf-node">Book Callback</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Sheets Log</span></div>
                 <div class="project-body">
-                    <h3>Job Automation V3</h3>
-                    <p>Advanced job hunting pipeline — scrapes listings from multiple job sites, uses GPT-4 to filter by relevance and sponsorship availability, generates tailored cover letters and CVs, and sends applications automatically.</p>
-                    <div class="project-tags">
-                        <span>n8n</span>
-                        <span>Apify</span>
-                        <span>OpenAI</span>
-                        <span>Google Docs</span>
-                        <span>Gmail</span>
-                        <span>Google Sheets</span>
-                    </div>
-                    <a href="case-study-job-automation.html" class="project-link">Read Case Study &rarr;</a>
+                    <span class="project-kicker">Voice AI &middot; Trades</span>
+                    <h3>Voice Agent Portfolio for HVAC &amp; Plumbing</h3>
+                    <p>Seven voice workflows for trades businesses: after-hours emergency intake, review collection, appointment confirmation, quote qualifying, lead revival, maintenance upsell, and a shared call logger.</p>
+                    <p class="impact">Replaces a $40k/yr answering service with ~$150/mo of infrastructure.</p>
+                    <div class="project-tags"><span>n8n</span><span>Retell</span><span>Claude Haiku</span><span>Twilio</span><span>Webhooks</span><span>Google Sheets</span></div>
+                    <a href="case-study-voice-agent-portfolio.html" class="project-link">Read case study &rarr;</a>
                 </div>
-            </div>
+            </article>
 
-            <div class="project-card reveal">
-                <div class="project-banner"><div class="workflow-nodes"><span class="wf-node">WA Webhook</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Dedup Check</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Order Agent</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Order Confirmed?</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Email Approval</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Save Order</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Update Inventory</span></div></div>
+            <article class="project-card reveal">
+                <div class="pipe"><span class="wf-node">POST /pm-*</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Route by Mode</span><span class="wf-arrow">&rarr;</span><span class="wf-node ai">Claude Sonnet</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Parse JSON</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Respond</span></div>
                 <div class="project-body">
-                    <h3>Banko Chow — WhatsApp Order Management</h3>
-                    <p>Full-stack order management system for a food business — receives WhatsApp orders, processes them with an AI agent, sends email approval requests, confirms orders, and auto-updates inventory in Google Sheets.</p>
-                    <div class="project-tags">
-                        <span>n8n</span>
-                        <span>WhatsApp</span>
-                        <span>GPT-4o Mini</span>
-                        <span>Email Approval</span>
-                        <span>Google Sheets</span>
-                        <span>Chat Memory</span>
-                    </div>
-                    <a href="case-study-banko-chow.html" class="project-link">Read Case Study &rarr;</a>
+                    <span class="project-kicker">Multi-agent &middot; Project management</span>
+                    <h3>PM Agents Portfolio</h3>
+                    <p>Nine project-management agents with 47 functions behind webhooks: scope, sprint planning, standups, status reports, risk, decision logs and more. Each returns clean JSON for any tool.</p>
+                    <p class="impact">An AI PMO for teams without a dedicated PM. Plugs into Slack, Linear or Notion.</p>
+                    <div class="project-tags"><span>n8n</span><span>Claude Sonnet</span><span>Webhook API</span><span>Structured Output</span></div>
+                    <a href="case-study-pm-agents.html" class="project-link">Read case study &rarr;</a>
                 </div>
-            </div>
+            </article>
 
-            <div class="project-card reveal">
-                <div class="project-banner"><div class="workflow-nodes"><span class="wf-node">Gmail Trigger</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Upload File</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Switch</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Extract File</span><span class="wf-arrow">&rarr;</span><span class="wf-node">AI Agent</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Standardize</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Google Sheets</span></div></div>
+            <article class="project-card reveal">
+                <div class="pipe"><span class="wf-node">Every Hour</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Binance Candles</span><span class="wf-arrow">&rarr;</span><span class="wf-node">RSI &middot; MACD</span><span class="wf-arrow">&rarr;</span><span class="wf-node ai">Claude Decision</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Risk Layer</span></div>
                 <div class="project-body">
+                    <span class="project-kicker">AI decisions &middot; Guardrails</span>
+                    <h3>AI Crypto Trading Bot</h3>
+                    <p>An hourly loop that reads the BTC market, computes indicators and asks Claude to buy, sell or hold. Hard-coded risk rules make the final call. Paper-trades a simulated $10k portfolio.</p>
+                    <p class="impact">The AI makes the judgement call; code enforces the limits.</p>
+                    <div class="project-tags"><span>n8n</span><span>Claude</span><span>Binance API</span><span>JavaScript</span><span>Static Data</span></div>
+                    <a href="case-study-trading-bot.html" class="project-link">Read case study &rarr;</a>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="pipe"><span class="wf-node">WhatsApp</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Dedup</span><span class="wf-arrow">&rarr;</span><span class="wf-node ai">Order Agent</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Email Approval</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Save Order</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Inventory</span></div>
+                <div class="project-body">
+                    <span class="project-kicker">WhatsApp &middot; Food business</span>
+                    <h3>Banko Chow: WhatsApp Order Management</h3>
+                    <p>Takes orders over WhatsApp, processes them with an AI agent, asks the owner to approve by email, confirms the order and updates stock in Google Sheets.</p>
+                    <p class="impact">The owner went from handling every order by hand to one-click approval.</p>
+                    <div class="project-tags"><span>n8n</span><span>WhatsApp</span><span>GPT-4o mini</span><span>Google Sheets</span><span>Chat Memory</span></div>
+                    <a href="case-study-banko-chow.html" class="project-link">Read case study &rarr;</a>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="pipe"><span class="wf-node">Gmail Trigger</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Upload CV</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Extract</span><span class="wf-arrow">&rarr;</span><span class="wf-node ai">AI Scorer</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Standardise</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Sheets</span></div>
+                <div class="project-body">
+                    <span class="project-kicker">Hiring</span>
                     <h3>Recruiter Agent</h3>
-                    <p>AI-powered recruitment assistant that monitors Gmail for applications, extracts and standardizes CV data, scores candidates with structured AI output, and logs results to Sheets.</p>
-                    <div class="project-tags">
-                        <span>n8n</span>
-                        <span>Gmail Trigger</span>
-                        <span>Google Drive</span>
-                        <span>OpenAI Agent</span>
-                        <span>Google Sheets</span>
-                    </div>
-                    <a href="case-study-recruiter-agent.html" class="project-link">Read Case Study &rarr;</a>
+                    <p>Watches Gmail for applications, pulls out and standardises CV data, scores each candidate with structured AI output, and logs the results to Sheets.</p>
+                    <p class="impact">Screens a 200-CV inbox before a human reads the first one.</p>
+                    <div class="project-tags"><span>n8n</span><span>Gmail</span><span>Google Drive</span><span>OpenAI</span><span>Google Sheets</span></div>
+                    <a href="case-study-recruiter-agent.html" class="project-link">Read case study &rarr;</a>
                 </div>
-            </div>
+            </article>
 
-            <div class="project-card reveal">
-                <div class="project-banner"><div class="workflow-nodes"><span class="wf-node">New Email</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Email Assistant</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Gmail Tool</span><span class="wf-node">Calendar Tool</span><span class="wf-node">Slack</span><span class="wf-node">Sheets Log</span><span class="wf-node" style="margin-left:auto">GPT-4o</span><span class="wf-node">Memory</span></div></div>
+            <article class="project-card reveal">
+                <div class="pipe"><span class="wf-node">Job Form</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Scrape</span><span class="wf-arrow">&rarr;</span><span class="wf-node ai">Relevance</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Sponsors</span><span class="wf-arrow">&rarr;</span><span class="wf-node ai">Cover Letter + CV</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Gmail</span></div>
                 <div class="project-body">
+                    <span class="project-kicker">Job search</span>
+                    <h3>Job Automation V3</h3>
+                    <p>Scrapes listings from several job sites, filters them by relevance and visa sponsorship, writes a tailored cover letter and CV for each, and sends the applications.</p>
+                    <p class="impact">20+ tailored applications a day on autopilot.</p>
+                    <div class="project-tags"><span>n8n</span><span>Apify</span><span>OpenAI</span><span>Google Docs</span><span>Gmail</span></div>
+                    <a href="case-study-job-automation.html" class="project-link">Read case study &rarr;</a>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="pipe"><span class="wf-node">Invoice Form</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Generate (Code)</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Render HTML</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Branded Invoice</span></div>
+                <div class="project-body">
+                    <span class="project-kicker">Finance admin</span>
+                    <h3>Invoice Generator V2</h3>
+                    <p>The owner fills in a form with client details and line items. The workflow renders a branded invoice with totals, tax and notes, ready to print or save as PDF.</p>
+                    <p class="impact">A 15-minute Word task now takes 30 seconds, with no formatting drift.</p>
+                    <div class="project-tags"><span>n8n</span><span>Form Trigger</span><span>JavaScript</span><span>HTML</span></div>
+                    <a href="case-study-invoice-generator.html" class="project-link">Read case study &rarr;</a>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="pipe"><span class="wf-node">New Email</span><span class="wf-arrow">&rarr;</span><span class="wf-node ai">Email Assistant</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Gmail</span><span class="wf-node">Calendar</span><span class="wf-node">Slack</span><span class="wf-node">Sheets</span></div>
+                <div class="project-body">
+                    <span class="project-kicker">Inbox</span>
                     <h3>Easy Day Email Agent</h3>
-                    <p>Smart email manager that monitors Gmail, uses AI to triage and respond to emails, manages Google Calendar events, logs to Sheets, and sends Slack notifications.</p>
-                    <div class="project-tags">
-                        <span>n8n</span>
-                        <span>Gmail</span>
-                        <span>Google Calendar</span>
-                        <span>Slack</span>
-                        <span>OpenAI Agent</span>
-                    </div>
-                    <a href="case-study-easy-day-email-agent.html" class="project-link">Read Case Study &rarr;</a>
+                    <p>Triages and replies to email, manages Google Calendar events, logs everything to Sheets and pings Slack.</p>
+                    <p class="impact">Morning inbox triage becomes a Slack ping.</p>
+                    <div class="project-tags"><span>n8n</span><span>Gmail</span><span>Google Calendar</span><span>Slack</span><span>OpenAI</span></div>
+                    <a href="case-study-easy-day-email-agent.html" class="project-link">Read case study &rarr;</a>
                 </div>
-            </div>
+            </article>
 
-            <div class="project-card reveal">
-                <div class="project-banner"><div class="workflow-nodes"><span class="wf-node">Chat Trigger</span><span class="wf-arrow">&rarr;</span><span class="wf-node">ServiceFlow Agent</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Service Timer</span><span class="wf-node">Schedule Overview</span><span class="wf-node">Announcer</span><span class="wf-node" style="margin-left:auto">OpenAI</span><span class="wf-node">Memory</span></div></div>
+            <article class="project-card reveal">
+                <div class="pipe"><span class="wf-node">Chat</span><span class="wf-arrow">&rarr;</span><span class="wf-node ai">ServiceFlow Agent</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Timer</span><span class="wf-node">Schedule</span><span class="wf-node">Announcer</span></div>
                 <div class="project-body">
-                    <h3>ServiceFlow — Church Service Timer AI Agent</h3>
-                    <p>AI-powered church service management system with real-time timer controls, conversational interface, and memory for managing service segments dynamically.</p>
-                    <div class="project-tags">
-                        <span>n8n</span>
-                        <span>Webhooks</span>
-                        <span>OpenAI Agent</span>
-                        <span>Memory Buffer</span>
-                        <span>Custom Code</span>
-                    </div>
-                    <a href="case-study-serviceflow.html" class="project-link">Read Case Study &rarr;</a>
+                    <span class="project-kicker">Live events</span>
+                    <h3>ServiceFlow: Church Service Timer Agent</h3>
+                    <p>Runs a church service schedule by chat: start and adjust segment timers, check what's next, and trigger announcements, with memory of the running order.</p>
+                    <p class="impact">A chat assistant does the tech-booth timing job.</p>
+                    <div class="project-tags"><span>n8n</span><span>Webhooks</span><span>OpenAI</span><span>Memory</span></div>
+                    <a href="case-study-serviceflow.html" class="project-link">Read case study &rarr;</a>
                 </div>
-            </div>
+            </article>
 
-            <div class="project-card reveal">
-                <div class="project-banner"><div class="workflow-nodes"><span class="wf-node">Airtable Trigger</span><span class="wf-arrow">&rarr;</span><span class="wf-node">HTTP Request</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Code</span><span class="wf-arrow">&rarr;</span><span class="wf-node">AI Agent</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Google Docs</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Gmail</span></div></div>
+            <article class="project-card reveal">
+                <div class="pipe"><span class="wf-node">Airtable</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Research</span><span class="wf-arrow">&rarr;</span><span class="wf-node ai">AI Writer</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Google Docs</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Gmail</span></div>
                 <div class="project-body">
+                    <span class="project-kicker">Content</span>
                     <h3>AI Blog Writing Pipeline</h3>
-                    <p>Automated content creation system — triggers from Airtable, researches topics via HTTP requests, generates long-form blog posts with AI, and publishes to Google Docs with email notifications.</p>
-                    <div class="project-tags">
-                        <span>n8n</span>
-                        <span>Airtable</span>
-                        <span>OpenAI</span>
-                        <span>Google Docs</span>
-                        <span>Gmail</span>
-                    </div>
-                    <a href="case-study-ai-blog-writing.html" class="project-link">Read Case Study &rarr;</a>
+                    <p>Add a topic in Airtable. The workflow researches it, writes a long-form draft, saves it to Google Docs and emails you the link.</p>
+                    <p class="impact">A topic in Airtable becomes a ready-to-edit draft in Drive.</p>
+                    <div class="project-tags"><span>n8n</span><span>Airtable</span><span>OpenAI</span><span>Google Docs</span></div>
+                    <a href="case-study-ai-blog-writing.html" class="project-link">Read case study &rarr;</a>
                 </div>
-            </div>
+            </article>
 
-            <div class="project-card reveal">
-                <div class="project-banner"><div class="workflow-nodes"><span class="wf-node">Asana Trigger</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Get All Tasks</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Prepare Context</span><span class="wf-arrow">&rarr;</span><span class="wf-node">AI Prioritizer</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Extract Tasks</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Update Priority</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Add Tags</span></div></div>
+            <article class="project-card reveal">
+                <div class="pipe"><span class="wf-node">Asana Trigger</span><span class="wf-arrow">&rarr;</span><span class="wf-node">All Tasks</span><span class="wf-arrow">&rarr;</span><span class="wf-node ai">AI Prioritiser</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Update Priority</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Tags</span></div>
                 <div class="project-body">
-                    <h3>AI Task Prioritizer for Asana</h3>
-                    <p>Monitors Asana for new tasks, uses AI to analyze priority and effort, then automatically re-organizes and labels tasks with structured recommendations.</p>
-                    <div class="project-tags">
-                        <span>n8n</span>
-                        <span>Asana</span>
-                        <span>OpenAI Agent</span>
-                        <span>Structured Output</span>
-                    </div>
-                    <a href="case-study-asana-prioritizer.html" class="project-link">Read Case Study &rarr;</a>
+                    <span class="project-kicker">Project management</span>
+                    <h3>AI Task Prioritiser for Asana</h3>
+                    <p>Reads each new Asana task in the context of the whole backlog, rates priority and effort, then re-orders and labels the tasks.</p>
+                    <p class="impact">The backlog sorts itself, so the team picks up what's actually next.</p>
+                    <div class="project-tags"><span>n8n</span><span>Asana</span><span>OpenAI</span><span>Structured Output</span></div>
+                    <a href="case-study-asana-prioritizer.html" class="project-link">Read case study &rarr;</a>
                 </div>
-            </div>
+            </article>
 
-            <div class="project-card reveal">
-                <div class="project-banner"><div class="workflow-nodes"><span class="wf-node">Schedule 7AM</span><span class="wf-arrow">&rarr;</span><span class="wf-node">RSS Tech</span><span class="wf-node">RSS World</span><span class="wf-arrow">&rarr;</span><span class="wf-node">AI Summary Agent</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Format Output</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Gmail</span></div></div>
+            <article class="project-card reveal">
+                <div class="pipe"><span class="wf-node">7am</span><span class="wf-arrow">&rarr;</span><span class="wf-node">RSS Tech</span><span class="wf-node">RSS World</span><span class="wf-arrow">&rarr;</span><span class="wf-node ai">AI Summary</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Gmail</span></div>
                 <div class="project-body">
+                    <span class="project-kicker">Daily briefing</span>
                     <h3>World News AI Digest</h3>
-                    <p>Scheduled RSS feed aggregator that collects global news, uses AI to summarize and curate the top stories, and delivers a daily digest via email every morning.</p>
-                    <div class="project-tags">
-                        <span>n8n</span>
-                        <span>RSS Feeds</span>
-                        <span>OpenAI Agent</span>
-                        <span>Gmail</span>
-                        <span>Scheduled</span>
-                    </div>
-                    <a href="case-study-world-news-digest.html" class="project-link">Read Case Study &rarr;</a>
+                    <p>Pulls global and tech news every morning, picks the top stories, summarises them and emails one digest.</p>
+                    <p class="impact">A 3-minute read at 7am instead of 30 minutes of scrolling.</p>
+                    <div class="project-tags"><span>n8n</span><span>RSS</span><span>OpenAI</span><span>Gmail</span></div>
+                    <a href="case-study-world-news-digest.html" class="project-link">Read case study &rarr;</a>
                 </div>
-            </div>
+            </article>
 
-            <div class="project-card reveal">
-                <div class="project-banner"><div class="workflow-nodes"><span class="wf-node">IMAP Trigger</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Markdown</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Summarise Email</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Gmail</span><span class="wf-node">Telegram</span><span class="wf-node">WhatsApp</span></div></div>
+            <article class="project-card reveal">
+                <div class="pipe"><span class="wf-node">IMAP</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Markdown</span><span class="wf-arrow">&rarr;</span><span class="wf-node ai">Summarise</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Telegram</span><span class="wf-node">WhatsApp</span></div>
                 <div class="project-body">
+                    <span class="project-kicker">Notifications</span>
                     <h3>Email Summariser</h3>
-                    <p>Multi-channel notification system that reads incoming emails, converts content to markdown, generates AI summaries, and dispatches to Telegram and WhatsApp.</p>
-                    <div class="project-tags">
-                        <span>n8n</span>
-                        <span>IMAP</span>
-                        <span>OpenAI</span>
-                        <span>Telegram</span>
-                        <span>WhatsApp</span>
-                    </div>
-                    <a href="case-study-email-summariser.html" class="project-link">Read Case Study &rarr;</a>
+                    <p>Reads incoming email, summarises it, and sends the summary to Telegram and WhatsApp.</p>
+                    <p class="impact">Important email lands in your pocket. The rest waits in your inbox.</p>
+                    <div class="project-tags"><span>n8n</span><span>IMAP</span><span>OpenAI</span><span>Telegram</span><span>WhatsApp</span></div>
+                    <a href="case-study-email-summariser.html" class="project-link">Read case study &rarr;</a>
                 </div>
-            </div>
+            </article>
 
-            <div class="project-card reveal">
-                <div class="project-banner"><div class="workflow-nodes"><span class="wf-node">Chat Trigger</span><span class="wf-arrow">&rarr;</span><span class="wf-node">PM Agent</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Have All Info?</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Structured Output</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Add Task</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Google Sheets</span><span class="wf-node" style="margin-left:auto">GPT-4.1-mini</span></div></div>
+            <article class="project-card reveal">
+                <div class="pipe"><span class="wf-node">Chat</span><span class="wf-arrow">&rarr;</span><span class="wf-node ai">PM Agent</span><span class="wf-arrow">&rarr;</span><span class="wf-node">All Info?</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Add Task</span><span class="wf-arrow">&rarr;</span><span class="wf-node">Sheets</span></div>
                 <div class="project-body">
+                    <span class="project-kicker">Planning</span>
                     <h3>GPT Project Task Manager</h3>
-                    <p>Chat-based AI assistant powered by GPT-4.1-mini that breaks down project ideas into structured tasks, validates with the user, and automatically populates Google Sheets for tracking.</p>
-                    <div class="project-tags">
-                        <span>n8n</span>
-                        <span>Chat Interface</span>
-                        <span>GPT-4.1-mini</span>
-                        <span>Google Sheets</span>
-                        <span>Memory</span>
-                    </div>
-                    <a href="case-study-gpt-task-manager.html" class="project-link">Read Case Study &rarr;</a>
+                    <p>A chat assistant that breaks a project idea into tasks, checks them with you, and adds them to Google Sheets.</p>
+                    <p class="impact">From idea to tracked task list in one conversation.</p>
+                    <div class="project-tags"><span>n8n</span><span>Chat</span><span>GPT-4.1 mini</span><span>Google Sheets</span></div>
+                    <a href="case-study-gpt-task-manager.html" class="project-link">Read case study &rarr;</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- TEACHING -->
+    <section id="teaching">
+        <div class="section-head reveal">
+            <span class="label">03 / Teaching</span>
+            <h2 class="section-title">I teach people to build agents.</h2>
+            <p class="section-desc">Every class demo is built live, node by node. Every bug we hit becomes part of the lesson.</p>
+        </div>
+        <div class="teach reveal">
+            <div class="teach-main">
+                <span class="tag-ai" style="margin-bottom:24px">LIVE COHORT</span>
+                <h3>Build Your First Agent</h3>
+                <p>A three-week live n8n bootcamp. Students start with no automation background and leave with five working AI agents in their own n8n account. Enrolment runs on its own automation too: pricing by region, seat assignment and confirmations.</p>
+                <div class="hero-buttons" style="margin-bottom:0">
+                    <a href="case-study-bootcamp.html" class="btn btn-primary">See the class demos</a>
+                    <a href="#contact" class="btn btn-outline">Next cohort</a>
                 </div>
             </div>
+            <ul class="teach-list">
+                <li><span class="cls">Class 2</span><div><b>Daily Brief</b><span class="d">RSS &rarr; AI &rarr; a 7am email</span></div></li>
+                <li><span class="cls">Class 3</span><div><b>Receipt Reader</b><span class="d">Messy text &rarr; a clean spreadsheet row</span></div></li>
+                <li><span class="cls">Class 4</span><div><b>Lead Scorer</b><span class="d">Scores out of 100 with reasoning</span></div></li>
+                <li><span class="cls">Class 5</span><div><b>Content Repurposer</b><span class="d">Two agents: summarise, then write</span></div></li>
+                <li><span class="cls">Class 6</span><div><b>Research Agent</b><span class="d">Picks its own tools, emails a brief</span></div></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- WRITING -->
+    <section id="writing">
+        <div class="section-head reveal">
+            <span class="label">04 / Writing</span>
+            <h2 class="section-title">Writing &amp; content</h2>
+            <p class="section-desc">I write about AI and project management on LinkedIn, and break down real workflows on Instagram.</p>
+        </div>
+        <div class="writing-grid reveal">
+            <a href="https://www.linkedin.com/in/efioyedeji/" class="writing-card" target="_blank" rel="noopener">
+                <span class="writing-kind">LinkedIn</span>
+                <h3>The PM &times; AI Engine</h3>
+                <p>A running series on bringing AI into project management: orchestration, scope creep, steerco prep, and where PMs should actually use AI.</p>
+                <span class="writing-count">Read on LinkedIn &rarr;</span>
+            </a>
+            <a href="https://www.instagram.com/efiayomideai/" class="writing-card" target="_blank" rel="noopener">
+                <span class="writing-kind">Instagram</span>
+                <h3>@efiayomideai carousels</h3>
+                <p>Slide-by-slide breakdowns of real workflows: WhatsApp orders, the recruiter agent, the email summariser, the news digest and more.</p>
+                <span class="writing-count">View on Instagram &rarr;</span>
+            </a>
+            <a href="https://www.linkedin.com/in/efioyedeji/" class="writing-card" target="_blank" rel="noopener">
+                <span class="writing-kind">Carousels &amp; motion</span>
+                <h3>PM Stack, First 30 Days, Stop Buying Tools</h3>
+                <p>Carousels and motion clips on setting up an AI-assisted PM stack. The actual setup, not theory.</p>
+                <span class="writing-count">See the series &rarr;</span>
+            </a>
         </div>
     </section>
 
     <!-- SKILLS -->
     <section id="skills">
-        <div class="reveal">
-            <p class="section-label">Expertise</p>
-            <h2 class="section-title">Skills & Tools</h2>
-            <p class="section-desc">Technologies and frameworks I work with to build AI-powered solutions.</p>
+        <div class="section-head reveal">
+            <span class="label">05 / Stack</span>
+            <h2 class="section-title">Skills &amp; tools</h2>
         </div>
-
         <div class="skills-container reveal">
-            <div class="skill-category">
-                <h3>AI & Machine Learning</h3>
-                <div class="skill-list">
-                    <span class="skill-pill">OpenAI / GPT-4</span>
-                    <span class="skill-pill">Claude API</span>
-                    <span class="skill-pill">LangChain</span>
-                    <span class="skill-pill">RAG Systems</span>
-                    <span class="skill-pill">Prompt Engineering</span>
-                    <span class="skill-pill">Vector Databases</span>
-                    <span class="skill-pill">NLP</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3>Automation & Integration</h3>
-                <div class="skill-list">
-                    <span class="skill-pill">n8n</span>
-                    <span class="skill-pill">Webhooks</span>
-                    <span class="skill-pill">REST APIs</span>
-                    <span class="skill-pill">OAuth 2.0</span>
-                    <span class="skill-pill">Zapier</span>
-                    <span class="skill-pill">Make</span>
-                    <span class="skill-pill">Workflow Design</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3>Development</h3>
-                <div class="skill-list">
-                    <span class="skill-pill">Python</span>
-                    <span class="skill-pill">JavaScript</span>
-                    <span class="skill-pill">Node.js</span>
-                    <span class="skill-pill">TypeScript</span>
-                    <span class="skill-pill">SQL</span>
-                    <span class="skill-pill">Git</span>
-                    <span class="skill-pill">Docker</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3>Platforms & Services</h3>
-                <div class="skill-list">
-                    <span class="skill-pill">Google Cloud</span>
-                    <span class="skill-pill">AWS</span>
-                    <span class="skill-pill">PostgreSQL</span>
-                    <span class="skill-pill">MongoDB</span>
-                    <span class="skill-pill">Supabase</span>
-                    <span class="skill-pill">Pinecone</span>
-                </div>
-            </div>
+            <div class="skill-category"><h3>AI &amp; LLMs</h3><div class="skill-list">
+                <span class="skill-pill">OpenAI / GPT-4.1</span><span class="skill-pill">Claude (Anthropic)</span><span class="skill-pill">AI Agents &amp; Tools</span><span class="skill-pill">Prompt Engineering</span><span class="skill-pill">Structured Output</span><span class="skill-pill">Memory / Chat State</span>
+            </div></div>
+            <div class="skill-category"><h3>Automation</h3><div class="skill-list">
+                <span class="skill-pill">n8n</span><span class="skill-pill">Webhooks</span><span class="skill-pill">REST APIs</span><span class="skill-pill">OAuth 2.0</span><span class="skill-pill">Scheduling</span><span class="skill-pill">Error Workflows</span>
+            </div></div>
+            <div class="skill-category"><h3>Code</h3><div class="skill-list">
+                <span class="skill-pill">JavaScript / Node.js</span><span class="skill-pill">Python</span><span class="skill-pill">HTML / CSS</span><span class="skill-pill">SQL</span><span class="skill-pill">Git</span>
+            </div></div>
+            <div class="skill-category"><h3>Integrations</h3><div class="skill-list">
+                <span class="skill-pill">WhatsApp Business</span><span class="skill-pill">Retell Voice</span><span class="skill-pill">Twilio</span><span class="skill-pill">Google Workspace</span><span class="skill-pill">Asana / Airtable</span><span class="skill-pill">Telegram / Slack</span>
+            </div></div>
         </div>
     </section>
 
     <!-- CONTACT -->
     <section id="contact">
-        <div class="reveal">
-            <p class="section-label">Connect</p>
-            <h2 class="section-title">Let's Work Together</h2>
-            <p class="section-desc" style="margin-left:auto;margin-right:auto;">
-                I'm always open to discussing AI projects, automation challenges, or collaboration opportunities.
-            </p>
-        </div>
-
-        <div class="contact-card reveal">
-            <h3>Send Me a Message</h3>
-            <p>Fill out the form below and I'll get back to you as soon as possible.</p>
+        <div class="contact-grid section-head reveal">
+            <div>
+                <span class="label">06 / Contact</span>
+                <h2>Got a process that should run itself?</h2>
+                <p class="lede">Tell me what it is. I'll reply with how I'd automate it and what it would take.</p>
+                <div class="contact-socials">
+                    <a href="mailto:ayomideoyedeji@gmail.com" class="contact-link">Email <span>&rarr;</span></a>
+                    <a href="https://www.linkedin.com/in/efioyedeji/" class="contact-link" target="_blank" rel="noopener">LinkedIn <span>&rarr;</span></a>
+                    <a href="https://instagram.com/efiayomideai" class="contact-link" target="_blank" rel="noopener">Instagram <span>&rarr;</span></a>
+                    <a href="https://github.com/ayomideoyedeji-hue" class="contact-link" target="_blank" rel="noopener">GitHub <span>&rarr;</span></a>
+                </div>
+            </div>
             <form class="contact-form" action="https://formsubmit.co/ayomideoyedeji@gmail.com" method="POST">
                 <input type="hidden" name="_subject" value="New portfolio message!">
                 <input type="hidden" name="_captcha" value="false">
                 <input type="hidden" name="_next" value="https://ayomideoyedeji-hue.github.io/portfolio/">
-                <input type="text" name="name" placeholder="Your Name" required>
-                <input type="email" name="email" placeholder="Your Email" required>
-                <textarea name="message" placeholder="Your Message" required></textarea>
-                <button type="submit">Send Message</button>
+                <input type="text" name="name" placeholder="Your name" required aria-label="Your name">
+                <input type="email" name="email" placeholder="Your email" required aria-label="Your email">
+                <textarea name="message" placeholder="What do you want to automate?" required aria-label="Message"></textarea>
+                <button type="submit" class="btn btn-primary">Send message</button>
             </form>
-            <p style="margin-bottom:1rem;font-size:0.85rem;">Or find me on social media</p>
-            <div class="contact-socials">
-                <a href="https://github.com/ayomideoyedeji-hue" class="contact-link" target="_blank">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                    GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/efioyedeji/" class="contact-link" target="_blank">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    LinkedIn
-                </a>
-                <a href="https://instagram.com/efiayomideai" class="contact-link" target="_blank">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-                    Instagram
-                </a>
-            </div>
         </div>
     </section>
 
-    <!-- FOOTER -->
+    <div class="strip-wrap" aria-hidden="true"><div class="strip">
+        <i class="s-bar"></i><i class="s-dot"></i><i class="s-block"></i><i class="s-bar"></i><i class="s-dot"></i><i class="s-bar"></i><i class="s-dot"></i><i class="s-block"></i><i class="s-bar"></i><i class="s-dot"></i><i class="s-bar"></i><i class="s-dot"></i><i class="s-block"></i><i class="s-bar"></i><i class="s-dot"></i><i class="s-bar"></i><i class="s-dot"></i><i class="s-block"></i><i class="s-bar"></i><i class="s-dot"></i>
+    </div></div>
+
     <footer>
-        <p>&copy; 2026 Efioshomoshi Oyedeji. Built with passion for AI.</p>
+        <a href="#" class="wordmark" aria-label="IntellivoAI"><span class="wm-text">intellivo</span><span class="wm-ai">AI</span></a>
+        <span>&copy; 2026 Efioshomoshi Oyedeji</span>
     </footer>
 
     <script>
-        // Scroll reveal animation
-        const revealElements = document.querySelectorAll('.reveal');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    setTimeout(() => {
-                        entry.target.classList.add('visible');
-                    }, index * 100);
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
-
-        revealElements.forEach(el => observer.observe(el));
-
-        // Mobile menu toggle
-        function toggleMenu() {
-            document.querySelector('.nav-links').classList.toggle('active');
-        }
-
-        // Close menu on link click
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.querySelector('.nav-links').classList.remove('active');
-            });
-        });
-
-        // Generate floating particles in hero
-        const heroBg = document.querySelector('.hero-bg');
-        for (let i = 0; i < 20; i++) {
-            const particle = document.createElement('div');
-            particle.classList.add('particle');
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.top = Math.random() * 100 + '%';
-            particle.style.animationDelay = Math.random() * 4 + 's';
-            particle.style.animationDuration = (3 + Math.random() * 4) + 's';
-            heroBg.appendChild(particle);
-        }
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+        function toggleMenu() { document.querySelector('.nav-links').classList.toggle('active'); }
+        document.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('active')));
     </script>
 </body>
 </html>

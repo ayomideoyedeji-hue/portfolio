@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A three-week live n8n bootcamp: five working AI agents built live in class, plus the automation that runs enrolment.">
+    <link rel="icon" type="image/svg+xml" href="intellivo-icon.svg">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ayomideoyedeji-hue.github.io/portfolio/case-study-bootcamp.html">
+    <meta property="og:title" content="Build Your First Agent — Bootcamp Case Study">
+    <meta property="og:description" content="A three-week live n8n bootcamp: five working AI agents built live in class, plus the automation that runs enrolment.">
+    <meta property="og:image" content="https://ayomideoyedeji-hue.github.io/portfolio/photo.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Build Your First Agent — Bootcamp Case Study">
+    <meta name="twitter:description" content="A three-week live n8n bootcamp: five working AI agents built live in class, plus the automation that runs enrolment.">
+    <meta name="twitter:image" content="https://ayomideoyedeji-hue.github.io/portfolio/photo.jpg">
+    <title>Build Your First Agent — Bootcamp Case Study | Efioshomoshi Oyedeji</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="wordmark" aria-label="IntellivoAI home"><span class="wm-text">intellivo</span><span class="wm-ai">AI</span></a>
+        <a href="index.html#projects" class="nav-back">&larr; All work</a>
+    </nav>
+        <div class="case-hero">
+        <div class="case-tag">Teaching &middot; Case Study</div>
+        <h1>Build Your First Agent &mdash;<br><span>A Live n8n Bootcamp</span></h1>
+        <p class="subtitle">A three-week live cohort where people with no automation background build working AI agents in n8n, one class at a time. Every demo is built live, and every bug we hit on the way becomes part of the lesson.</p>
+        <div class="case-meta">
+            <div class="meta-item"><label>Format</label><span>Live cohort, 3 weeks</span></div>
+            <div class="meta-item"><label>First cohort</label><span>October 2026</span></div>
+            <div class="meta-item"><label>Platform</label><span>n8n Cloud</span></div>
+            <div class="meta-item"><label>Class demos</label><span>5 working agents</span></div>
+        </div>
+    </div>
+    <div class="case-content">
+        <div class="section-block">
+            <h2><span class="num">1</span> Why I Teach It This Way</h2>
+            <p>Most AI courses show a finished workflow and explain it. That isn't how anyone learns to build. <strong>The real skill is fixing the thing when it quietly does the wrong thing</strong>, so every class demo is built node by node, in front of the cohort. We check each step in the execution log before adding the next one.</p>
+            <p>Each class adds one new idea to the same basic pattern: a trigger, an AI step, and somewhere for the result to go. By the last class, students are building an agent that picks its own tools.</p>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">2</span> The Class Demos</h2>
+
+            <div class="flow-diagram">
+                <h3>Class 2 &middot; The Daily Brief</h3>
+                <div class="flow-steps">
+                    <span class="flow-step highlight">Schedule (7am)</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">BBC RSS</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Last 24h, top 10</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">AI Agent</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Gmail</span>
+                </div>
+            </div>
+            <p>A morning email with the news that matters, running every day at 7am. <strong>Lesson:</strong> we asked for &ldquo;the 5 things&rdquo; on a day with only 3 stories, and the AI repeated stories to make up the number. Changing it to &ldquo;up to 5, never repeat a story&rdquo; fixed it. That was the students' first look at how literally models take instructions.</p>
+
+            <div class="flow-diagram">
+                <h3>Class 3 &middot; Receipt Reader</h3>
+                <div class="flow-steps">
+                    <span class="flow-step highlight">Form</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">AI Agent</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Structured Output</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Google Sheets</span>
+                </div>
+            </div>
+            <p>Messy receipt text in, clean spreadsheet row out. This is where students first use a <strong>structured output parser</strong>: the AI has to fill in fixed fields, not write freely. The pattern comes back in every class after this.</p>
+
+            <div class="flow-diagram">
+                <h3>Class 4 &middot; Lead Scorer</h3>
+                <div class="flow-steps">
+                    <span class="flow-step highlight">Lead Form</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">AI Agent (temp 0)</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Score + Reason</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Google Sheets</span>
+                </div>
+            </div>
+            <p>Scores each lead out of 100 on budget, timeline, role and how clear the request is, then flags anything above 70 as hot. <strong>Lesson:</strong> the model gave a score of 100 and then wrote reasoning that added up to 90. Moving the per-criterion points <em>before</em> the total in the schema fixed it, because the order of the fields is the order the model thinks in.</p>
+
+            <div class="flow-diagram">
+                <h3>Class 5 &middot; Content Repurposer</h3>
+                <div class="flow-steps">
+                    <span class="flow-step highlight">Form (transcript)</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Trim &amp; Clean</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">Summariser</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">LinkedIn Writer</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Google Sheets</span>
+                </div>
+            </div>
+            <p>Two agents in a chain: one turns a podcast transcript or article into key points, the other writes a LinkedIn post in the author's own voice. <strong>Lesson:</strong> a podcast's opening teaser made the summariser present a quote the speaker disagreed with as their own view. Students saw why a cheap model isn't always the right model, and why you never ghost-write someone else's words in the first person.</p>
+
+            <div class="flow-diagram">
+                <h3>Class 6 &middot; Research Agent (capstone)</h3>
+                <div class="flow-steps">
+                    <span class="flow-step highlight">Meeting Form</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">AI Agent + Tools</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Web Search &middot; Wikipedia &middot; Fetch Page</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Confidence Check</span><span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Google Doc + Email</span>
+                </div>
+            </div>
+            <p>Give it a company name and what the meeting is about, and it researches the company itself and emails you a brief, with a separate workflow that catches errors. <strong>Lesson:</strong> when a search tool was misconfigured, it failed five times, the agent quietly switched to Wikipedia, and the run still showed <em>success</em>. Tool errors don't fail a workflow, so you have to read what the agent actually did.</p>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">3</span> Behind the Scenes: The Enrolment Automation</h2>
+            <p>The bootcamp runs on its own automation. When someone registers, n8n works out the right price for their region and the early-bird deadline, drafts a personal WhatsApp message for me to review and send, and marks the row in the sheet. When a payment is confirmed, it assigns a seat number, emails the confirmation, and alerts me as the cohort fills up.</p>
+            <p>I chose to keep the WhatsApp send manual. <strong>Some messages are worth a human reading before they go out.</strong></p>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">4</span> What Students Leave With</h2>
+            <div class="results-grid">
+                <div class="result-card"><div class="result-icon">🤖</div><span class="result-val">5 agents</span><span class="result-label">Built live, working in their own n8n</span></div>
+                <div class="result-card"><div class="result-icon">🧩</div><span class="result-val">1 pattern</span><span class="result-label">Trigger &rarr; AI &rarr; destination, used everywhere</span></div>
+                <div class="result-card"><div class="result-icon">🐞</div><span class="result-val">Real bugs</span><span class="result-label">Each one hit live and fixed in class</span></div>
+                <div class="result-card"><div class="result-icon">🌍</div><span class="result-val">NG &middot; UK &middot; US</span><span class="result-label">Students across time zones</span></div>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">5</span> Tools Covered</h2>
+            <div class="tag-list">
+                <span class="tag">n8n</span><span class="tag">AI Agent node</span><span class="tag">OpenAI GPT-4.1-mini</span>
+                <span class="tag">Structured Output</span><span class="tag">Form Trigger</span><span class="tag">Schedule Trigger</span>
+                <span class="tag">RSS</span><span class="tag">SerpApi</span><span class="tag">Wikipedia</span>
+                <span class="tag">Google Sheets</span><span class="tag">Google Docs</span><span class="tag">Gmail</span><span class="tag">Error Workflows</span>
+            </div>
+        </div>
+
+        <div class="case-cta">
+            <h3>Want a seat in the next cohort, or a private session for your team?</h3>
+            <p>Send me a message and I'll tell you when the next cohort starts.</p>
+            <a href="index.html#contact" class="btn btn-primary">Ask About the Next Cohort</a>
+        </div>
+    </div>
+    <footer>
+        <a href="index.html" class="wordmark" aria-label="IntellivoAI"><span class="wm-text">intellivo</span><span class="wm-ai">AI</span></a>
+        <span>&copy; 2026 Efioshomoshi Oyedeji</span>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Agent Portfolio — Case Study | Efi Oyedeji</title>
+    <meta name="description" content="A 7-workflow voice AI stack for HVAC and plumbing SMBs — after-hours intake, review collection, appointment confirmation, quote qualifier, lead revival, maintenance upsell, and shared end-of-call logging.">
+    <link rel="icon" type="image/svg+xml" href="intellivo-icon.svg">
+    <meta property="og:title" content="Voice Agent Portfolio for Trades — Case Study">
+    <meta property="og:description" content="Replaces a $40k/yr answering service with ~$150/mo of infrastructure. Retell + n8n + Claude Haiku.">
+    <meta property="og:image" content="https://ayomideoyedeji-hue.github.io/portfolio/photo.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="wordmark" aria-label="IntellivoAI home"><span class="wm-text">intellivo</span><span class="wm-ai">AI</span></a>
+        <a href="index.html#projects" class="nav-back">&larr; Back to Projects</a>
+    </nav>
+
+    <div class="case-hero">
+        <div class="case-tag">Case Study</div>
+        <h1>Voice Agent Portfolio &mdash;<br><span>HVAC &amp; Plumbing SMBs</span></h1>
+        <p class="subtitle">A 7-workflow productized voice AI stack for trades businesses. After-hours emergency intake, review collection, appointment confirmation, quote qualifier, lead revival, maintenance upsell, and a shared end-of-call logger &mdash; all built on Retell + n8n + Claude Haiku.</p>
+        <div class="case-meta">
+            <div class="meta-item"><label>Platform</label><span>n8n Cloud + Retell</span></div>
+            <div class="meta-item"><label>AI Model</label><span>Claude Haiku 4.5</span></div>
+            <div class="meta-item"><label>Workflows</label><span>7</span></div>
+            <div class="meta-item"><label>Type</label><span>Productized Voice AI</span></div>
+        </div>
+    </div>
+
+    <div class="case-content">
+
+        <div class="section-block">
+            <h2><span class="num">1</span> The Problem</h2>
+            <p>HVAC, plumbing, and electrical operators lose money in the same predictable places: missed after-hours calls, customers who never get asked for reviews, no-show appointments because nobody confirmed, leads that go cold after the first quote, and customers who churn off maintenance because nobody called them back.</p>
+            <p>The traditional fix is hiring an <strong>answering service</strong> (typically $30&ndash;$50k/year) or an admin to chase confirmations and reviews. Both are expensive and inconsistent. The opportunity: a voice AI stack that handles all of it for the cost of an n8n + Retell subscription.</p>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">2</span> Architecture</h2>
+            <p>Each workflow is a thin orchestration layer in n8n. The actual conversation runs on Retell (voice infra + LLM). n8n handles the surrounding logic &mdash; triage, SMS notifications, logging, and CRM sync. All 7 workflows share a single end-of-call logger via webhook.</p>
+
+            <div class="flow-diagram">
+                <h3>Inbound call flow (example: After-Hours Intake)</h3>
+                <div class="flow-steps">
+                    <span class="flow-step">Customer Calls</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">Retell Voice Agent</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Triage (LLM)</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Emergency?</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">SMS Owner (Twilio)</span>
+                    <span class="flow-step">Book Callback</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">End-of-Call Logger</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Google Sheets</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">3</span> The 7 Workflows</h2>
+
+            <div class="workflow-list">
+                <div class="workflow-item">
+                    <span class="wf-num">1.</span>
+                    <div>
+                        <h4>After-Hours Emergency Intake</h4>
+                        <p>Picks up calls outside business hours. Triages emergencies (gas leak, burst pipe, no heat in winter) and pages the owner via SMS; everything else gets booked as a morning callback.</p>
+                    </div>
+                </div>
+                <div class="workflow-item">
+                    <span class="wf-num">2.</span>
+                    <div>
+                        <h4>Review Collection (Daily 10am Outbound)</h4>
+                        <p>Calls yesterday's completed jobs, asks how everything went, and offers to text a Google review link. If unhappy, captures feedback and ends politely.</p>
+                    </div>
+                </div>
+                <div class="workflow-item">
+                    <span class="wf-num">3.</span>
+                    <div>
+                        <h4>Appointment Confirmation (Daily 6pm Outbound)</h4>
+                        <p>Confirms tomorrow's appointments. If the customer needs to reschedule, captures their preferred window and hands off to office for slot confirmation.</p>
+                    </div>
+                </div>
+                <div class="workflow-item">
+                    <span class="wf-num">4.</span>
+                    <div>
+                        <h4>Quote Qualifier (Inbound)</h4>
+                        <p>Web/ad inbound calls. Asks 4&ndash;5 qualifying questions (budget, timeline, project type, service area), scores the lead, and either books an estimate or sends a pricing guide.</p>
+                    </div>
+                </div>
+                <div class="workflow-item">
+                    <span class="wf-num">5.</span>
+                    <div>
+                        <h4>Lead Revival (Manual Outbound)</h4>
+                        <p>Calls dead leads (30+ days, has a quote, status=dead) with their original quote details. Re-engages or politely lets go &mdash; no pushy scripts.</p>
+                    </div>
+                </div>
+                <div class="workflow-item">
+                    <span class="wf-num">6.</span>
+                    <div>
+                        <h4>Maintenance Plan Upsell (Mondays 10am)</h4>
+                        <p>Calls customers without a maintenance plan who haven't serviced in 6+ months. Pitches the plan, captures interest, and queues a human follow-up.</p>
+                    </div>
+                </div>
+                <div class="workflow-item">
+                    <span class="wf-num">7.</span>
+                    <div>
+                        <h4>End-of-Call Logger (Shared)</h4>
+                        <p>Single webhook every other Retell agent posts to when a call ends. Logs transcript, summary, sentiment, and outcome to Google Sheets &mdash; one source of truth across all call types.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">4</span> The Economics</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-icon">$</div>
+                    <span class="result-val">$50&ndash;150</span>
+                    <span class="result-label">Monthly infra per operator</span>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">vs</div>
+                    <span class="result-val">$40k/yr</span>
+                    <span class="result-label">Traditional answering service</span>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">24/7</div>
+                    <span class="result-val">24/7</span>
+                    <span class="result-label">Coverage with zero PTO</span>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">~</div>
+                    <span class="result-val">~$0.001</span>
+                    <span class="result-label">Per call (Claude Haiku)</span>
+                </div>
+            </div>
+            <p>The wedge is <strong>After-Hours Intake</strong>. One captured emergency in 30 days is enough to justify the whole stack. The other 6 workflows expand the engagement once the wedge proves itself.</p>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">5</span> Tech Stack</h2>
+            <div class="tag-list">
+                <span class="tag">n8n Cloud</span>
+                <span class="tag">Retell Voice AI</span>
+                <span class="tag">Claude Haiku 4.5</span>
+                <span class="tag">Twilio SMS</span>
+                <span class="tag">Webhooks</span>
+                <span class="tag">Google Sheets</span>
+                <span class="tag">Cron Scheduling</span>
+                <span class="tag">Multi-tenant</span>
+            </div>
+        </div>
+
+        <div class="case-cta">
+            <h3>Run an HVAC, plumbing, or electrical shop?</h3>
+            <p>I'll deploy the After-Hours Intake agent for you in a week, prove it on real calls, then expand the stack as we go.</p>
+            <a href="index.html#contact" class="btn btn-primary">Get In Touch</a>
+        </div>
+
+    </div>
+    <footer>
+        <a href="index.html" class="wordmark" aria-label="IntellivoAI"><span class="wm-text">intellivo</span><span class="wm-ai">AI</span></a>
+        <span>&copy; 2026 Efioshomoshi Oyedeji</span>
+    </footer>
+</body>
+</html>

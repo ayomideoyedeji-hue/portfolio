@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Generator V2 — Case Study | Efi Oyedeji</title>
+    <meta name="description" content="Form-driven invoice automation in n8n. Fill in business + client details + line items, get a branded HTML invoice in 30 seconds — no Word or Excel needed.">
+    <link rel="icon" type="image/svg+xml" href="intellivo-icon.svg">
+    <meta property="og:title" content="Invoice Generator V2 — Case Study">
+    <meta property="og:description" content="Form-driven invoice automation in n8n. 15-minute task → 30 seconds. Built with Form Trigger, Code, and Respond to Webhook.">
+    <meta property="og:image" content="https://ayomideoyedeji-hue.github.io/portfolio/photo.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="wordmark" aria-label="IntellivoAI home"><span class="wm-text">intellivo</span><span class="wm-ai">AI</span></a>
+        <a href="index.html#projects" class="nav-back">&larr; Back to Projects</a>
+    </nav>
+
+    <div class="case-hero">
+        <div class="case-tag">Case Study</div>
+        <h1>Invoice Generator V2 &mdash;<br><span>Form-Driven Invoicing</span></h1>
+        <p class="subtitle">A self-serve invoice automation built in n8n. The owner fills a structured form &mdash; business details, client details, line items &mdash; and gets back a branded, calculation-perfect invoice in seconds. No Word, no Excel, no copy-paste.</p>
+        <div class="case-meta">
+            <div class="meta-item"><label>Platform</label><span>n8n Cloud</span></div>
+            <div class="meta-item"><label>Trigger</label><span>Form</span></div>
+            <div class="meta-item"><label>Nodes</label><span>3</span></div>
+            <div class="meta-item"><label>Type</label><span>SMB Ops Tool</span></div>
+        </div>
+    </div>
+
+    <div class="case-content">
+
+        <div class="section-block">
+            <h2><span class="num">1</span> The Problem</h2>
+            <p>Most small businesses still build invoices the same way: open a Word or Excel template, edit last invoice's numbers, fight the formatting, recalculate the tax, double-check the total, save as PDF, attach to email. The whole loop takes <strong>10&ndash;15 minutes</strong> per invoice and quietly accumulates errors &mdash; wrong dates, broken tax math, drifted formatting.</p>
+            <p>SaaS invoicing tools fix this but force monthly subscriptions, force you onto their data, and bring features you don't need.</p>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">2</span> How It Works</h2>
+            <p>The workflow is intentionally small: <strong>three nodes</strong>. n8n's Form Trigger renders a public form with structured fields (business, client, line items, tax rate, notes). A Code node calculates subtotal, tax, and total, then renders a branded HTML invoice. The Respond to Webhook node returns the rendered invoice directly to the browser &mdash; ready to print, save as PDF, or screenshot.</p>
+
+            <div class="flow-diagram">
+                <h3>Workflow Flow</h3>
+                <div class="flow-steps">
+                    <span class="flow-step">Owner Opens Form</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Submit Business + Client + Line Items</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">Generate Invoice (Code Node)</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Calculate Totals + Tax</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Render Branded HTML</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step highlight">Respond to Webhook</span>
+                    <span class="flow-arrow">&rarr;</span>
+                    <span class="flow-step">Browser Renders Invoice</span>
+                </div>
+            </div>
+
+            <p>The form is grouped into <strong>three sections</strong>:</p>
+            <ul>
+                <li><strong>Your Business Details</strong> &mdash; name, address, email, phone, logo URL</li>
+                <li><strong>Client Details</strong> &mdash; client name, address, invoice number, dates</li>
+                <li><strong>Line Items</strong> &mdash; description, quantity, unit price (repeatable), plus tax rate and notes</li>
+            </ul>
+            <p>The Code node owns the heavy lifting: parsing line items, computing subtotal/tax/total, embedding the logo if provided, formatting currency, and rendering a clean print-ready HTML document.</p>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">3</span> The Result</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-icon">&#9889;</div>
+                    <span class="result-val">~30s</span>
+                    <span class="result-label">From form fill to invoice</span>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">&#10003;</div>
+                    <span class="result-val">0</span>
+                    <span class="result-label">Math errors</span>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">&#128241;</div>
+                    <span class="result-val">Any device</span>
+                    <span class="result-label">Works on phone or laptop</span>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">$</div>
+                    <span class="result-val">$0</span>
+                    <span class="result-label">Per-invoice cost</span>
+                </div>
+            </div>
+            <p>Three nodes. No subscription, no SaaS lock-in, no rogue Excel templates floating around. The form URL becomes the SMB's permanent invoicing UI &mdash; one bookmark, every device, branded output.</p>
+        </div>
+
+        <div class="section-block">
+            <h2><span class="num">4</span> Tech Stack</h2>
+            <div class="tag-list">
+                <span class="tag">n8n</span>
+                <span class="tag">Form Trigger</span>
+                <span class="tag">JavaScript (Code Node)</span>
+                <span class="tag">HTML / CSS Rendering</span>
+                <span class="tag">Respond to Webhook</span>
+            </div>
+        </div>
+
+        <div class="case-cta">
+            <h3>Have a manual ops task like this?</h3>
+            <p>If you're repeating a fixed-format task more than once a week, it can probably be a 3-node n8n workflow. Let's talk.</p>
+            <a href="index.html#contact" class="btn btn-primary">Get In Touch</a>
+        </div>
+
+    </div>
+    <footer>
+        <a href="index.html" class="wordmark" aria-label="IntellivoAI"><span class="wm-text">intellivo</span><span class="wm-ai">AI</span></a>
+        <span>&copy; 2026 Efioshomoshi Oyedeji</span>
+    </footer>
+</body>
+</html>
