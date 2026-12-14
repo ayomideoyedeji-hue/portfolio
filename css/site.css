@@ -1,4 +1,4 @@
-/* IntellivoAI brand system — shared by index.html and every case study */
+/* Site design system — shared by index.html and every case study */
 :root {
     --black: #0D0D0D;
     --lime: #C6F432;
@@ -32,17 +32,14 @@ strong { font-weight: 500; color: var(--offwhite); }
 ::selection { background: var(--lime); color: var(--black); }
 :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 
-/* ===== WORDMARK ===== */
+/* ===== WORDMARK (personal) ===== */
 .wordmark {
-    display: inline-flex; align-items: stretch;
-    font-family: var(--mono); font-weight: 500; font-size: 1.125rem;
+    display: inline-flex; align-items: center; gap: 0;
+    font-family: var(--mono); font-weight: 600; font-size: 1.125rem;
     letter-spacing: -0.01em; text-decoration: none; color: var(--offwhite); line-height: 1;
 }
-.wordmark .wm-text { padding: 6px 4px 6px 0; }
-.wordmark .wm-ai {
-    font-weight: 600; color: var(--lime); background: #000;
-    border: 1px solid var(--line); padding: 6px 6px; border-radius: 2px;
-}
+.wordmark .wm-dim { font-weight: 500; color: var(--text-2); }
+.wordmark .wm-block { width: 9px; height: 18px; background: var(--lime); border-radius: 2px; margin-left: 6px; }
 
 /* ===== NAV ===== */
 nav {
